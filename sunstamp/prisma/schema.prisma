@@ -1,0 +1,130 @@
+// SunStamp — Database Schema
+// This file defines every table in our database.
+// Run `npx prisma migrate dev --name init` after you set DATABASE_URL in .env
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// One row per solar installer company using SunStamp (our paying customer)
+model Installer {
+  id        String   @id @default(cuid())
+  clerkOrgId String  @unique // links to Clerk's "Organization" feature (multi-user companies)
+  name      String
+  state     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // --- Billing (Stripe) ---
+  stripeCustomerId     String?  @unique
+  stripeSubscriptionId String?  @unique
+  subscriptionStatus   String?  // "trialing" | "active" | "past_due" | "canceled" | null (never subscribed)
+
+  projects  Project[]
+}
+
+// One row per residential solar job (a single homeowner's installation)
+model Project {
+  id           String   @id @default(cuid())
+  installerId  String
+  installer    Installer @relation(fields: [installerId], references: [id])
+
+  customerName String
+  address      String
+  city         String
+  state        String
+  zipCode      String
+
+  systemSizeKw Float?
+  status       ProjectStatus @default(NOT_STARTED)
+
+  ahjId        String?
+  ahj          AHJ?     @relation(fields: [ahjId], references: [id])
+
+  permits      Permit[]
+  documents    Document[]
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+enum ProjectStatus {
+  NOT_STARTED
+  PERMIT_PREP
+  SUBMITTED
+  IN_REVIEW
+  REJECTED
+  APPROVED
+  INSTALLED
+  CLOSED
+}
+
+// One row per Authority Having Jurisdiction (city/county permitting office)
+// THIS TABLE IS YOUR MOAT — the more accurate AHJ data you collect, the more
+// valuable SunStamp becomes. This is what we build out in Phase 5.
+model AHJ {
+  id                String   @id @default(cuid())
+  name              String   // e.g. "City of Austin Development Services"
+  state             String
+  county            String?
+
+  submissionMethod  String?  // "online portal", "in person", "email"
+  portalUrl         String?
+  turnaroundDays    Int?     // typical permit turnaround time
+  requiresStructuralCalc Boolean @default(false)
+  requiresFireSetback     Boolean @default(false)
+  notes             String?  @db.Text
+
+  usesSolarApp      Boolean  @default(false) // does this AHJ support SolarAPP+?
+
+  projects          Project[]
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+// One row per permit application (a project can have multiple permits:
+// building, electrical, fire, etc.)
+model Permit {
+  id          String   @id @default(cuid())
+  projectId   String
+  project     Project  @relation(fields: [projectId], references: [id])
+
+  permitType  String   // "Building", "Electrical", "Fire"
+  status      PermitStatus @default(DRAFT)
+  submittedAt DateTime?
+  approvedAt  DateTime?
+  rejectionReason String? @db.Text
+
+  documents   Document[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+enum PermitStatus {
+  DRAFT
+  SUBMITTED
+  REJECTED
+  APPROVED
+}
+
+// Uploaded files (plan sets, structural calcs, single-line diagrams)
+// Stored on Cloudinary; we just keep the reference URL here.
+model Document {
+  id         String   @id @default(cuid())
+  projectId  String?
+  project    Project? @relation(fields: [projectId], references: [id])
+  permitId   String?
+  permit     Permit?  @relation(fields: [permitId], references: [id])
+
+  fileName   String
+  fileUrl    String   // Cloudinary secure_url
+  fileType   String   // "plan_set", "structural_calc", "line_diagram", "other"
+
+  createdAt  DateTime @default(now())
+}
