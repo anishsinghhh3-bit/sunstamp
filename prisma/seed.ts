@@ -98,6 +98,58 @@ const ahjs = [
     notes:
       "Smaller AHJ, slower turnaround due to limited plan review staff. Good example of a mid-size jurisdiction where a permit runner's time is heavily spent waiting in line.",
   },
+  {
+    name: "City of Phoenix Planning & Development Department",
+    state: "AZ",
+    county: "Maricopa",
+    submissionMethod: "Online portal (SHAPE PHX / SolarAPP+)",
+    portalUrl: "https://www.phoenix.gov/pdd",
+    turnaroundDays: 15,
+    requiresStructuralCalc: true,
+    requiresFireSetback: true,
+    usesSolarApp: true,
+    notes:
+      "Accepts SolarAPP+ for single-family and duplex residences only — apartments and commercial need a separate PDD commercial permit. Unusually, Phoenix Fire Department requires its own separate PV/battery permit in addition to the PDD building and electrical permit; this catches out-of-state installers off guard. Confirm APS vs SRP utility territory before submitting the interconnection application, since it varies by address within the metro.",
+  },
+  {
+    name: "City of Houston Permitting Center",
+    state: "TX",
+    county: "Harris",
+    submissionMethod: "Online portal (iPermits / SolarAPP+)",
+    portalUrl: "https://www.houstonpermittingcenter.org",
+    turnaroundDays: 10,
+    requiresStructuralCalc: true,
+    requiresFireSetback: true,
+    usesSolarApp: true,
+    notes:
+      "Launched SolarAPP+ in mid-2024 and is currently the only AHJ in Texas using it. Projects in high windborne-debris zones (140mph+ design wind speed) are not eligible for SolarAPP+ and must go through traditional plan review instead. Systems over 10kW require a Texas PE-sealed structural letter. Separate interconnection application required directly with CenterPoint Energy.",
+  },
+  {
+    name: "City of Jacksonville Building Inspection Division",
+    state: "FL",
+    county: "Duval",
+    submissionMethod: "Online portal",
+    portalUrl: "https://www.coj.net",
+    turnaroundDays: 8,
+    requiresStructuralCalc: true,
+    requiresFireSetback: true,
+    usesSolarApp: false,
+    notes:
+      "Florida Building Code requires wind-uplift structural calculations on every submission due to hurricane risk — this is non-negotiable regardless of system size. Standard review completes in 5-10 business days for a complete application, but incomplete submissions (missing structural docs is the most common cause) can add another 1-2 weeks. Separate interconnection application required with JEA, the municipal utility.",
+  },
+  {
+    name: "Mecklenburg County Code Enforcement (Charlotte)",
+    state: "NC",
+    county: "Mecklenburg",
+    submissionMethod: "Online portal",
+    portalUrl: "https://www.mecknc.gov",
+    turnaroundDays: 14,
+    requiresStructuralCalc: true,
+    requiresFireSetback: false,
+    usesSolarApp: false,
+    notes:
+      "Most North Carolina AHJs, including Mecklenburg County, still enforce the 2020 NEC with state amendments — statewide adoption of the 2023 NEC has been on indefinite delay, so do not assume newer code editions will be accepted without confirming directly with the jurisdiction first.",
+  },
 ];
 
 async function main() {

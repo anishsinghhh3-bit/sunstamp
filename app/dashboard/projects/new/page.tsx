@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { createProject } from "@/app/actions/projects";
+import { requireActiveSubscription } from "@/lib/require-subscription";
 
-export default function NewProjectPage() {
+export default async function NewProjectPage() {
+  await requireActiveSubscription();
+
   return (
     <div className="min-h-screen bg-neutral-50">
       <header className="border-b bg-white px-6 py-4">

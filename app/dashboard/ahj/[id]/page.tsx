@@ -9,6 +9,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { getAHJ } from "@/app/actions/ahj";
+import { requireActiveSubscription } from "@/lib/require-subscription";
 
 export default async function AHJDetailPage({
   params,
@@ -16,6 +17,7 @@ export default async function AHJDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  await requireActiveSubscription();
   const ahj = await getAHJ(id);
 
   if (!ahj) notFound();

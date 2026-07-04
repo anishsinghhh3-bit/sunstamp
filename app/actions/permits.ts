@@ -2,6 +2,7 @@
 
 import { prisma } from "@/lib/prisma";
 import { getOrCreateInstaller } from "@/lib/get-installer";
+import { requireActiveSubscription } from "@/lib/require-subscription";
 import { revalidatePath } from "next/cache";
 import { PermitStatus } from "@prisma/client";
 import { currentUser } from "@clerk/nextjs/server";
@@ -11,7 +12,7 @@ import { sendPermitStatusEmail } from "@/lib/send-email";
 // Ownership is enforced by checking the project belongs to this installer
 // before creating the permit.
 export async function createPermit(projectId: string, permitType: string) {
-  const installer = await getOrCreateInstaller();
+  const installer = await requireActiveSubscription();
 
   const project = await prisma.project.findFirst({
     where: { id: projectId, installerId: installer.id },

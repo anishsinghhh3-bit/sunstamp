@@ -2,13 +2,16 @@
 
 import { prisma } from "@/lib/prisma";
 import { getOrCreateInstaller } from "@/lib/get-installer";
+import { requireActiveSubscription } from "@/lib/require-subscription";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { ProjectStatus } from "@prisma/client";
 
 // Creates a new project. Called from the "New Project" form.
 export async function createProject(formData: FormData) {
-  const installer = await getOrCreateInstaller();
+  // Gate the action itself, not just the page — someone could otherwise
+  // call this server action directly and bypass a page-level check.
+  const installer = await requireActiveSubscription();
 
   const customerName = formData.get("customerName") as string;
   const address = formData.get("address") as string;

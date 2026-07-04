@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { ArrowLeft, Building2 } from "lucide-react";
 import { searchAHJs } from "@/app/actions/ahj";
+import { requireActiveSubscription } from "@/lib/require-subscription";
 import { AHJSearch } from "@/components/ahj-search";
 
 export default async function AHJDatabasePage() {
+  await requireActiveSubscription();
+
   const initialResults = await searchAHJs("");
 
   return (

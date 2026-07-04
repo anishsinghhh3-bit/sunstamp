@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, MapPin, Zap } from "lucide-react";
 import { getProject } from "@/app/actions/projects";
+import { requireActiveSubscription } from "@/lib/require-subscription";
 import { StatusSelect } from "@/components/status-select";
 import { DeleteProjectButton } from "@/components/delete-project-button";
 import { LinkAHJPicker } from "@/components/link-ahj-picker";
@@ -16,6 +17,7 @@ export default async function ProjectDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  await requireActiveSubscription();
   const project = await getProject(id);
 
   if (!project) notFound();

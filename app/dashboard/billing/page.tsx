@@ -12,9 +12,9 @@ const STATUS_LABELS: Record<string, string> = {
 export default async function BillingPage({
   searchParams,
 }: {
-  searchParams: Promise<{ success?: string; canceled?: string }>;
+  searchParams: Promise<{ success?: string; canceled?: string; required?: string }>;
 }) {
-  const { success, canceled } = await searchParams;
+  const { success, canceled, required } = await searchParams;
   const billing = await getBillingInfo();
   const isSubscribed =
     billing.subscriptionStatus === "trialing" ||
@@ -38,6 +38,11 @@ export default async function BillingPage({
           <h2 className="text-2xl font-bold text-neutral-900">Billing</h2>
         </div>
 
+        {required === "true" && (
+          <p className="mt-4 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-800">
+            Your free trial has ended (or you haven&apos;t subscribed yet) — subscribe to keep using SunStamp.
+          </p>
+        )}
         {success === "true" && (
           <p className="mt-4 rounded-lg bg-green-50 px-4 py-3 text-sm text-green-700">
             Subscription started! Your 14-day free trial has begun.

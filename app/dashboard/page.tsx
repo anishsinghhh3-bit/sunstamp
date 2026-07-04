@@ -2,16 +2,14 @@ import { UserButton } from "@clerk/nextjs";
 import Link from "next/link";
 import { Sun, Plus, FolderKanban, Clock, CheckCircle2, Building2, CreditCard } from "lucide-react";
 import { getProjects } from "@/app/actions/projects";
-import { getBillingInfo } from "@/app/actions/billing";
+import { requireActiveSubscription } from "@/lib/require-subscription";
 import { StatusBadge } from "@/components/status-badge";
 import { StatCard } from "@/components/stat-card";
 
 export default async function DashboardPage() {
+  await requireActiveSubscription(); // redirects to /dashboard/billing if not subscribed
+
   const projects = await getProjects();
-  const billing = await getBillingInfo();
-  const isSubscribed =
-    billing.subscriptionStatus === "trialing" ||
-    billing.subscriptionStatus === "active";
 
   const activeCount = projects.filter(
     (p) => !["APPROVED", "INSTALLED", "CLOSED"].includes(p.status)
@@ -48,20 +46,6 @@ export default async function DashboardPage() {
       </header>
 
       <main className="mx-auto max-w-6xl p-6">
-        {!isSubscribed && (
-          <div className="mb-6 flex items-center justify-between rounded-xl border border-amber-200 bg-amber-50 px-4 py-3">
-            <p className="text-sm text-amber-800">
-              You&apos;re not subscribed yet — start your 14-day free trial to unlock SunStamp Pro.
-            </p>
-            <Link
-              href="/dashboard/billing"
-              className="rounded-lg bg-amber-500 px-3 py-1.5 text-sm font-medium text-white hover:bg-amber-600"
-            >
-              Start trial
-            </Link>
-          </div>
-        )}
-
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-2xl font-bold text-neutral-900">Projects</h2>
