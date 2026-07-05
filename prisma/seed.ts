@@ -150,6 +150,45 @@ const ahjs = [
     notes:
       "Most North Carolina AHJs, including Mecklenburg County, still enforce the 2020 NEC with state amendments — statewide adoption of the 2023 NEC has been on indefinite delay, so do not assume newer code editions will be accepted without confirming directly with the jurisdiction first.",
   },
+  {
+    name: "City of San Diego Development Services Department",
+    state: "CA",
+    county: "San Diego",
+    submissionMethod: "Online portal (Citizen Access / SolarAPP+)",
+    portalUrl: "https://www.sandiego.gov/development-services",
+    turnaroundDays: 3,
+    requiresStructuralCalc: true,
+    requiresFireSetback: true,
+    usesSolarApp: true,
+    notes:
+      "Rising permit volume has pushed San Diego from same-day to roughly a one-week turnaround for standard residential systems, though SolarAPP+-eligible projects can still get faster treatment. Systems over 10kW typically need a PE stamp. Properties in historic districts face an additional 2-4 week Planning Department review layered on top of the standard timeline — flag this early with the homeowner.",
+  },
+  {
+    name: "City of Las Vegas Building Department",
+    state: "NV",
+    county: "Clark",
+    submissionMethod: "Online portal (Citizen Portal)",
+    portalUrl: "https://www.lasvegasnevada.gov",
+    turnaroundDays: 1,
+    requiresStructuralCalc: false,
+    requiresFireSetback: true,
+    usesSolarApp: false,
+    notes:
+      "Not on SolarAPP+, but still one of the fastest AHJs in the country for standard rooftop residential — licensed electrical contractors can get same-day, sometimes near-instant, online approval and no structural review is required for standard installs. Critical trap for out-of-state installers: the City of Las Vegas and unincorporated Clark County are two entirely separate permitting jurisdictions with different portals — confirm which one the property actually falls under before submitting. Systems with batteries or ballasted (non-penetrating) mounts are not eligible for the fast-track path and require full plan review instead.",
+  },
+  {
+    name: "City of Chicago Department of Buildings",
+    state: "IL",
+    county: "Cook",
+    submissionMethod: "Online portal (Easy Permit Process / E-Plan)",
+    portalUrl: "https://www.chicago.gov/city/en/depts/bldgs.html",
+    turnaroundDays: 3,
+    requiresStructuralCalc: true,
+    requiresFireSetback: false,
+    usesSolarApp: false,
+    notes:
+      "Not on SolarAPP+. Rooftop systems up to 13.44kW qualify for the Easy Permit Process (EPP) with same-day-to-a-few-days approval; anything larger or non-standard goes to Standard Plan Review, which typically runs 2-4 weeks for residential. Every submission, regardless of size, needs structural documentation stamped by an Illinois-licensed architect or structural engineer — there is no small-system exemption from this. A separate ComEd interconnection application is required after permit approval.",
+  },
 ];
 
 async function main() {
